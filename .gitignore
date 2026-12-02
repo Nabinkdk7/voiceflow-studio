@@ -1,0 +1,25 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencies and local artifacts (there is intentionally no build step)
+node_modules/
+dist/
+releases/
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+
+# Test/browser temporaries
+.snapshots/
+test-results/
+playwright-report/
+*.tmp

@@ -1,0 +1,35 @@
+/*
+ * VoiceFlow Studio — full-tab mic test.
+ *
+ * Chrome cannot show the microphone permission prompt for a toolbar popup, so
+ * the popup opens this normal extension tab instead. The test uses the same
+ * engine and presets as live calls, with monitoring off by default.
+ */
+body {
+  width: auto;
+  min-height: 100vh;
+}
+
+.test-page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+.test-page .topbar {
+  margin-bottom: 4px;
+}
+
+.test-page .footer {
+  justify-content: center;
+  text-align: center;
+}
+
+.test-page .test-row {
+  margin-bottom: 4px;
+}
+
+#settingsLine,
+#engineLine {
+  margin: 0;
+}

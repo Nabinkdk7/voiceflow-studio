@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "VoiceFlow Studio",
+  "short_name": "NKfyVoice",
+  "version": "1.0.0",
+  "minimum_chrome_version": "111",
+  "description": "Real-time voice presets and noise cleanup for browser calls (Messenger, Instagram, WebRTC).",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VoiceFlow Studio",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "presets.js",
+        "worklets.js",
+        "noise-processor.js",
+        "pitch-shifter.js",
+        "audio-engine.js",
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["worklet.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

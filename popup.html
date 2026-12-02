@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoiceFlow Studio</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <h1>VoiceFlow<span>Studio</span></h1>
+            <p class="tagline">Live voice · clean audio</p>
+          </div>
+        </div>
+        <div id="statusPill" class="status-pill" data-state="idle">
+          <span class="dot"></span>
+          <span id="statusText">Checking…</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Voice preset</h2>
+          <span id="activePresetBadge" class="badge">Clean Natural</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Preset</span>
+          <select id="preset" class="select"></select>
+        </label>
+        <p id="presetDescription" class="hint"></p>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="pitch">Pitch shift</label>
+            <output id="pitchOut" class="value">0 st</output>
+          </div>
+          <input id="pitch" class="range" type="range" min="-12" max="12" step="1" value="0" />
+          <div class="range-labels"><span>−12</span><span>0</span><span>+12</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Clean Voice</h2>
+          <label class="switch" title="Background noise cleanup">
+            <input id="noiseCleanup" type="checkbox" checked />
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="field" id="sensitivityField">
+          <div class="field-row">
+            <label for="sensitivity">Noise sensitivity</label>
+            <output id="sensitivityOut" class="value">55</output>
+          </div>
+          <input id="sensitivity" class="range" type="range" min="0" max="100" step="1" value="55" />
+          <div class="range-labels"><span>Gentle</span><span>Balanced</span><span>Aggressive</span></div>
+        </div>
+
+        <div class="hint">
+          High-pass rumble filter, smooth noise gate and level-levelling compressor.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Levels</h2>
+          <span id="engineState" class="mini">audio idle</span>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="inputGain">Input gain</label>
+            <output id="inputGainOut" class="value">100%</output>
+          </div>
+          <input id="inputGain" class="range" type="range" min="0" max="200" step="1" value="100" />
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <label for="outputGain">Output gain</label>
+            <output id="outputGainOut" class="value">100%</output>
+          </div>
+          <input id="outputGain" class="range" type="range" min="0" max="200" step="1" value="100" />
+        </div>
+
+        <div class="actions">
+          <button id="muteBtn" class="btn btn-danger" type="button" aria-pressed="false">
+            <span class="btn-icon" aria-hidden="true">◼</span> Mute
+          </button>
+          <button id="bypassBtn" class="btn" type="button" aria-pressed="false">
+            <span class="btn-icon" aria-hidden="true">⇥</span> Bypass
+          </button>
+        </div>
+        <p class="hint compact">
+          Bypass passes your raw microphone audio through without changing the call.
+        </p>
+      </section>
+
+      <section class="card test-card">
+        <div class="section-head">
+          <h2>Mic &amp; Voice Test</h2>
+          <span class="mini">local only</span>
+        </div>
+
+        <p class="hint">
+          Opens in a new tab so Chrome can ask for the microphone. Use headphones
+          when monitoring.
+        </p>
+
+        <div class="test-row">
+          <button id="testBtn" class="btn btn-primary" type="button">Start mic test</button>
+          <div class="meter" aria-label="Microphone level">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <label class="monitor-row">
+          <span>
+            <strong>Local monitor</strong>
+            <small>Plays your processed voice to this device</small>
+          </span>
+          <span class="switch">
+            <input id="monitor" type="checkbox" />
+            <span class="track"></span>
+          </span>
+        </label>
+
+        <p id="monitorWarning" class="warning" hidden>
+          Feedback risk: monitoring through speakers can create a loud loop. Use headphones.
+        </p>
+        <p id="testStatus" class="hint compact"></p>
+      </section>
+
+      <footer class="footer">
+        <span id="tabInfo">No active tab</span>
+        <span class="footer-dot">·</span>
+        <span>Settings saved automatically</span>
+      </footer>
+    </main>
+
+    <script src="presets.js"></script>
+    <script src="worklets.js"></script>
+    <script src="noise-processor.js"></script>
+    <script src="pitch-shifter.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
