@@ -8,15 +8,21 @@ __MACOSX/
 *.swp
 *.swo
 
-# Dependencies and local artifacts (there is intentionally no build step)
+# Dependencies and generated artifacts
 node_modules/
 dist/
 releases/
-*.zip
+build/
+tmp/
+temp/
 *.log
 .env
 .env.*
 !.env.example
+
+# Committed downloadable package
+*.zip
+!voiceflow-studio.zip
 
 # Test/browser temporaries
 .snapshots/
